@@ -1,0 +1,279 @@
+<p>projects works!
+    <!-- ngIf remove the condition if false.. -->
+    <i class="fa fa-circle-o-notch fa-spin" style="font-size:34px"
+        *ngIf="showLoading"></i>
+</p>
+<div class="row">
+    <div class="col-9 mx-auto">
+        <div class="form-group form-row">
+            <div class="col-2">
+                <button class="btn btn-primary" data-toggle="modal"
+                    data-target="#newModal">Create Project</button>
+            </div>
+
+            <div class="col-5">
+                <label for="drpSearchBy" class="col-form-label col-3">Search
+                    By</label>
+                <select class="drpSearchBy" id="drpSearchBy" name="SearchBy"
+                    [(ngModel)]="searchBy">
+                    <option value="projectID">Project ID</option>
+                    <option value="projectName">Project Name</option>
+                    <option value="totalResources">Total Resources</option>
+                </select>
+            </div>
+
+            <div class="col-4">
+                <div class="input-group">
+                    <label for="textSearchText"
+                        class="col-form-label col-3">Search:</label>
+                    <input type="text" class="form-control" id="txtSearchText"
+                        name="SearchText" [(ngModel)]="searchText">
+                    <div class="input-group-append" (click)="onSearchClick()">
+                        <span class="input-group-text"><i
+                                class="fa fa-search"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="form-group form-row">
+            
+            <div class="col-9">
+              
+            </div>
+        </div> -->
+    </div>
+    <!-- <div class="col-8 mx-auto">
+        <button class="btn btn-primary" data-toggle="modal"
+            data-target="#newModal">Create Project</button>
+    </div> -->
+    <div
+        class="col-xl-9 mx-auto">
+        <table class="table">
+            <thead>
+                <!-- <th>Project ID</th> -->
+                <th>Project Name</th>
+                <th>Domain Name</th>
+                <th>Total Resources</th>
+                <th>Client Location</th>
+                <th>Actions</th>
+            </thead>
+            <tbody>
+                <tr *ngFor="let project of projects; let i=index">
+                    <!-- <td>{{project.projectID}}</td> -->
+                    <td>{{project.project_name}}</td>
+                    <td>{{project.domain_name}}</td>
+                    <td>{{project.total_resources}}</td>
+                    <td>{{project.clientLocationName}}</td>
+                    <td>
+                        <button class="btn btn-info"
+                            (click)="onEditClick($event,i)" data-toggle="modal"
+                            data-target="#editModal">Edit</button>
+                        <button class="btn btn-info"
+                            (click)="onDeleteClick($event,i)"
+                            data-toggle="modal"
+                            data-target="#deleteModal">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- new Model Starts -->
+<form>
+    <div class="modal" role="dialog" id="newModal">
+        <div class="modal-diaglog">
+            <div class="modal-content" style="width: 700px;">
+                <div class="modal-header bg-primary text-white">
+                    <div class="modal-title">New Project</div>
+                    <button type="button" class="close"
+                        data-dismiss="modal"><span>&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <label for="txtEditProjectName"
+                            class="col-sm-2 col-form-label">Project
+                            Name</label>
+                        <div class="col-sm-8">
+
+                            <input type="text" id="txtNewProjectName"
+                                style="width:150px" class="form-control"
+                                placeholder="Project Name"
+                                name="ProjectName"
+                                [(ngModel)]="newProject.project_name">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="txtNewProjectDomain"
+                            class="col-sm-2 col-form-label">Domain</label>
+                        <div class="col-sm-8">
+                            <input type="text" id="txtNewProjectDomain"
+                                style="width:150px" class="form-control"
+                                placeholder="Domain"
+                                name="Domain"
+                                [(ngModel)]="newProject.domain_name">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="txtNewProjectTotalResources"
+                            class="col-sm-2 col-form-label">Total
+                            Resources</label>
+                        <div class="col-sm-8">
+                            <input type="text" id="txtNewProjectTotalResources"
+                                style="width:150px" class="form-control"
+                                placeholder="Total Resources"
+                                name="TotalResources"
+                                [(ngModel)]="newProject.total_resources">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="drpNewClientLocation"
+                            class="col-sm-4 col-form-label">Client
+                            Location</label>
+                        <div class="col-sm-8">
+                            <select id="drpNewClientLocation"
+                                class="form-control" name="ClientLocation"
+                                [(ngModel)]="newProject.clientLocationId">
+                                <option value="null">Please Select</option>
+                                <option
+                                    *ngFor="let clientLocation of clientLocations"
+                                    [value]="clientLocation.clientLocationId">{{clientLocation.clientLocationName}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-warning"
+                        data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success"
+                        data-dismiss="modal"
+                        (click)="onUpdateClick()">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- new Modal Ends -->
+<!-- Edit Project  Starts -->
+<form>
+    <div class="modal" role="dialog" id="editModal">
+        <div class="modal-diaglog">
+            <div class="modal-content" style="width: 700px;">
+                <div class="modal-header">
+                    <div class="modal-title">Edit Project</div>
+                    <button type="button" class="close"
+                        data-dismiss="modal"><span>&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <label for="txtEditProjectName"
+                            class="col-sm-2 col-form-label">Project
+                            Name</label>
+                        <div class="col-sm-8">
+                            <input type="text" id="txtEditProjectName"
+                                style="width:150px" class="form-control"
+                                placeholder="Project Name"
+                                name="ProjectName"
+                                [(ngModel)]="editProject.project_name">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="txtEditProjectDomain"
+                            class="col-sm-2 col-form-label">Domain</label>
+                        <div class="col-sm-8">
+                            <input type="text" id="txtEditProjectDomain"
+                                style="width:150px" class="form-control"
+                                placeholder="Domain"
+                                name="Domain"
+                                [(ngModel)]="editProject.domain_name">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="txtEditProjectTotalResources"
+                            class="col-sm-2 col-form-label">Total
+                            Resources</label>
+                        <div class="col-sm-8">
+                            <input type="text" id="txtEditProjectTotalResources"
+                                style="width:150px" class="form-control"
+                                placeholder="Total Resources"
+                                name="TotalResources"
+                                [(ngModel)]="editProject.total_resources">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-warning"
+                        data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success"
+                        data-dismiss="modal"
+                        (click)="onUpdateClick()">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Edit Form Ends -->
+<!--Delete Project Starts-->
+<form>
+    <div class="modal" role="dialog" id="deleteModal">
+        <div class="modal-diaglog">
+            <div class="modal-content" style="width: 700px;">
+                <div class="modal-header">
+                    <div class="modal-title">Delete Project</div>
+                    <button type="button" class="close"
+                        data-dismiss="modal"><span>&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-warning">Are you sure to delete this
+                        Project?</div>
+                    <div class="form-group row">
+                        <label for="txtDeleteProjectName"
+                            class="col-sm-2 col-form-label">Project
+                            Name</label>
+                        <div class="col-sm-8">
+                            <input type="text" id="txtDeleteProjectName"
+                                style="width:150px" class="form-control"
+                                placeholder="Project Name"
+                                name="ProjectName"
+                                [(ngModel)]="deleteProject.project_name"
+                                disabled="disabled">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="txtDeleteProjectDomain"
+                            class="col-sm-2 col-form-label">Domain</label>
+                        <div class="col-sm-8">
+                            <input type="text" id="txtDeleteProjectDomain"
+                                style="width:150px" class="form-control"
+                                placeholder="Domain"
+                                name="Domain"
+                                [(ngModel)]="deleteProject.domain_name"
+                                disabled="disabled">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="txtDeleteProjectTotalResources"
+                            class="col-sm-2 col-form-label">Total
+                            Resources</label>
+                        <div class="col-sm-8">
+                            <input type="text"
+                                id="txtDeleteProjectTotalResources"
+                                style="width:150px" class="form-control"
+                                placeholder="Total Resources"
+                                name="TotalResources"
+                                [(ngModel)]="deleteProject.total_resources"
+                                disabled="disabled">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-warning"
+                        data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success"
+                        data-dismiss="modal"
+                        (click)="onDeleteConfirmClick()">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!--Delete Project Ends-->
